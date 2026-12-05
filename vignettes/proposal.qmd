@@ -3,6 +3,7 @@ title: "BST260 Final Project Proposal"
 author: "Ziyi Wang"
 date: "2026-11-18"
 format: html
+bibliography: refs.bib
 ---
 
 **To:** BST260 Teaching Team, Fall 2026
@@ -16,6 +17,11 @@ Two analyses will be conducted. The first will investigate the association betwe
 The analyses will be presented as two reproducible Quarto vignettes within an R package and published through a pkgdown website.
 
 # 2. Vignette 1: Association Between BMI and Systolic Blood Pressure
+## Research Motivation
+
+Previous studies have identified elevated body mass index (BMI) as an important factor associated with hypertension and increased blood pressure. Research using NHANES data has demonstrated associations between BMI and different hemodynamic subtypes of hypertension [@Chirinos2009]. Furthermore, evidence from population-based studies suggests a positive association between BMI and blood pressure [@BMI2017].
+
+Motivated by these findings, this analysis aims to investigate the association between BMI and systolic blood pressure among U.S. adults while adjusting for age and sex.
 
 ## 2.1 Research Question
 
@@ -29,9 +35,11 @@ The study population will consist of adults aged 20 years or older with availabl
 
 ## 2.3 Variables
 
-- **Exposure:** BMI, treated as a continuous variable.
+- **Exposure:** BMI, measured in kg/m² and treated as a continuous variable.
 - **Outcome:** Systolic blood pressure, measured in mmHg and treated as a continuous variable.
-- **Potential confounders:** Age and sex, selected based on their potential relationships with both BMI and blood pressure.
+- **Potential confounders:**
+  - Age, measured in years and treated as a continuous variable.
+  - Sex, treated as a categorical variable with two levels (male and female).
 
 Additional covariates may be considered based on subject-matter justification and data availability.
 
@@ -47,6 +55,11 @@ Additional covariates may be considered based on subject-matter justification an
 Missing values will be identified and summarized before modeling. A complete-case analysis may be used as an initial approach, with potential selection bias discussed. The need for survey weights and other survey-design adjustments will be evaluated according to the selected NHANES data and the intended scope of inference.
 
 # 3. Vignette 2: Seasonal Patterns of Waterborne Disease Outbreaks in the United States
+## Research Motivation
+
+Previous surveillance studies have documented seasonal patterns in waterborne disease outbreaks associated with recreational water in the United States. Outbreaks associated with treated recreational water frequently occur during the summer months [@Hlavsa2021]. Similarly, outbreaks associated with untreated recreational water show a pronounced summer concentration [@Waterborne2020].
+
+These findings motivate a broader investigation of whether reported waterborne disease outbreaks exhibit systematic seasonal patterns and whether such patterns remain consistent across different historical periods.
 
 ## 3.1 Research Question
 
@@ -63,9 +76,10 @@ The original unit of observation is an outbreak report. For the primary statisti
 ## 3.3 Variables
 
 - **Primary exposure:** Calendar month, represented as a categorical variable with 12 levels.
-- **Secondary exposure:** Summer (June-August) versus non-summer months.
+- **Secondary exposure:** Summer versus non-summer months, coded as 1 for June, July, and August, and 0 for all other months.
 - **Outcome:** Number of reported waterborne disease outbreaks per year-month, treated as count data.
-- **Potential adjustment variables:** Calendar year and observation time (number of days per month).
+- **Temporal adjustment variable:** Calendar year, accounting for long-term changes in reported outbreak frequency.
+- **Observation time:** The number of days in each month will be used to account for unequal observation periods and included as a log offset if Poisson regression is performed.
 
 Historical periods will also be considered for stratified analyses to investigate whether seasonal patterns are consistent over time.
 
