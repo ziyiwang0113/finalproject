@@ -54,11 +54,70 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
+<div class="page-header"><h1 id="statistical-analysis-of-public-health-data">Statistical Analysis of Public Health Data<a class="anchor" aria-label="anchor" href="#statistical-analysis-of-public-health-data"></a>
 </h1></div>
-<p>Final project for BST260, Fall 2026.</p>
-<p>This repository contains an R package developed for the BST260 final project at Harvard T.H. Chan School of Public Health.</p>
-<p>The project includes statistical analysis, reproducible research, and documentation using R and Quarto.</p>
+<p><strong>Ziyi Wang | Harvard T.H. Chan School of Public Health</strong></p>
+<p>BST260 Final Project | Fall 2026</p>
+<div class="section level2">
+<h2 id="project-overview">Project Overview<a class="anchor" aria-label="anchor" href="#project-overview"></a>
+</h2>
+<p>This project applies statistical and computational methods introduced in BST260 to investigate two public health research questions using publicly available datasets. It emphasizes reproducible data processing, exploratory data analysis, statistical inference, and interpretation of uncertainty.</p>
+<p>The project consists of two reproducible Quarto vignettes within an R package. The first examines the association between body mass index (BMI) and systolic blood pressure among U.S. adults, while the second investigates seasonal patterns in reported waterborne disease outbreaks in the United States.</p>
+</div>
+<div class="section level2">
+<h2 id="vignette-1-association-between-bmi-and-systolic-blood-pressure">Vignette 1: Association Between BMI and Systolic Blood Pressure<a class="anchor" aria-label="anchor" href="#vignette-1-association-between-bmi-and-systolic-blood-pressure"></a>
+</h2>
+<p><strong>Research Question:</strong> How is BMI associated with systolic blood pressure among U.S. adults after adjusting for age and sex?</p>
+<ul>
+<li>
+<strong>Data:</strong> National Health and Nutrition Examination Survey (NHANES).</li>
+<li>
+<strong>Study Population:</strong> Adults aged 20 years or older.</li>
+<li>
+<strong>Methods:</strong> Exploratory data analysis, simple and multivariable linear regression, confidence interval estimation, and model diagnostics.</li>
+<li>
+<strong>Objective:</strong> Examine the association between BMI and systolic blood pressure while accounting for potential confounding factors.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="vignette-2-seasonal-patterns-of-waterborne-disease-outbreaks">Vignette 2: Seasonal Patterns of Waterborne Disease Outbreaks<a class="anchor" aria-label="anchor" href="#vignette-2-seasonal-patterns-of-waterborne-disease-outbreaks"></a>
+</h2>
+<p><strong>Research Question:</strong> Do reported waterborne disease outbreaks in the United States exhibit seasonal patterns, and are these patterns consistent across historical periods?</p>
+<ul>
+<li>
+<strong>Data:</strong> CDC outbreak surveillance data, 1971–2023.</li>
+<li>
+<strong>Methods:</strong> Exploratory data analysis, Poisson distribution assessment, chi-square goodness-of-fit tests adjusted for month length, outbreak frequency ratio estimation, and year-level bootstrap resampling.</li>
+<li>
+<strong>Objective:</strong> Investigate seasonal variation in reported outbreak frequency and assess its consistency over time.</li>
+</ul>
+<div class="section level3">
+<h3 id="preliminary-findings">Preliminary Findings<a class="anchor" aria-label="anchor" href="#preliminary-findings"></a>
+</h3>
+<ul>
+<li>3,106 reported waterborne disease outbreaks were identified between 1971 and 2023.</li>
+<li>1,487 outbreaks (47.9%) occurred during June, July, and August.</li>
+<li>July had the highest number of reported outbreaks, with 624 records.</li>
+</ul>
+<p>These preliminary findings are descriptive and do not establish statistical significance or differences in individual infection risk.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<ol style="list-style-type: decimal">
+<li>Chirinos et al. (2009). <a href="https://doi.org/10.1001/archinternmed.2008.611" class="external-link">Body Mass Index and Hypertension Hemodynamic Subtypes in the Adult US Population</a>. <em>Archives of Internal Medicine</em>.</li>
+<li>Wu et al. (2017). <a href="https://doi.org/10.1038/s41598-017-05677-3" class="external-link">Potential Mediating Biomarkers underlying the Association of Body Mass Index or Waist Circumference with Blood Pressure</a>. <em>Scientific Reports</em>.</li>
+<li>Hlavsa et al. (2021). <a href="https://doi.org/10.15585/mmwr.mm7020a1" class="external-link">Outbreaks Associated with Treated Recreational Water — United States, 2015–2019</a>. <em>MMWR</em>.</li>
+<li>Vanden Esschert et al. (2020). <a href="https://doi.org/10.15585/mmwr.mm6925a3" class="external-link">Outbreaks Associated with Untreated Recreational Water — California, Maine, and Minnesota, 2018–2019</a>. <em>MMWR</em>.</li>
+</ol>
+</div>
+<div class="section level2">
+<h2 id="reproducibility">Reproducibility<a class="anchor" aria-label="anchor" href="#reproducibility"></a>
+</h2>
+<p>This project is developed as an R package using R, Quarto, and pkgdown to support reproducible statistical analysis and transparent research communication.</p>
+<p><a href="https://github.com/ziyiwang0113/finalproject" class="external-link">GitHub Repository</a></p>
+</div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
