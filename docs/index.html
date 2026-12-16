@@ -11,8 +11,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="BST260 Final Project">
-<meta name="description" content="This package is developed for the BST260 final project. It provides tools and data for reproducible public health analysis. The project demonstrates statistical methods and computational approaches for investigating public health questions.">
-<meta property="og:description" content="This package is developed for the BST260 final project. It provides tools and data for reproducible public health analysis. The project demonstrates statistical methods and computational approaches for investigating public health questions.">
+<meta name="description" content="This package is developed for the BST260 final project. It provides reproducible analyses of the association between body mass index and systolic blood pressure, and seasonal patterns in reported waterborne disease outbreaks. The project demonstrates exploratory data analysis, regression modeling, probability distribution assessment, hypothesis testing, and bootstrap-based statistical inference.">
+<meta property="og:description" content="This package is developed for the BST260 final project. It provides reproducible analyses of the association between body mass index and systolic blood pressure, and seasonal patterns in reported waterborne disease outbreaks. The project demonstrates exploratory data analysis, regression modeling, probability distribution assessment, hypothesis testing, and bootstrap-based statistical inference.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,9 +35,9 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
+<li><a class="dropdown-item" href="articles/bmi_blood_pressure.html">Association Between BMI and Systolic Blood Pressure</a></li>
     <li><a class="dropdown-item" href="articles/proposal.html">BST260 Final Project Proposal</a></li>
-    <li><a class="dropdown-item" href="articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+    <li><a class="dropdown-item" href="articles/waterborne_seasonality.html">Seasonal Patterns of Waterborne Disease Outbreaks in the United States</a></li>
   </ul>
 </li>
       </ul>
@@ -54,52 +54,84 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="statistical-analysis-of-public-health-data">Statistical Analysis of Public Health Data<a class="anchor" aria-label="anchor" href="#statistical-analysis-of-public-health-data"></a>
+<div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
+<div class="section level2">
+<h2 id="statistical-analysis-of-public-health-data">Statistical Analysis of Public Health Data<a class="anchor" aria-label="anchor" href="#statistical-analysis-of-public-health-data"></a>
+</h2>
 <p><strong>Ziyi Wang | Harvard T.H. Chan School of Public Health</strong></p>
 <p>BST260 Final Project | Fall 2026</p>
+</div>
 <div class="section level2">
 <h2 id="project-overview">Project Overview<a class="anchor" aria-label="anchor" href="#project-overview"></a>
 </h2>
-<p>This project applies statistical and computational methods introduced in BST260 to investigate two public health research questions using publicly available datasets. It emphasizes reproducible data processing, exploratory data analysis, statistical inference, and interpretation of uncertainty.</p>
-<p>The project consists of two reproducible Quarto vignettes within an R package. The first examines the association between body mass index (BMI) and systolic blood pressure among U.S. adults, while the second investigates seasonal patterns in reported waterborne disease outbreaks in the United States.</p>
+<p>This project applies statistical and computational methods introduced in BST260 to investigate two public health research questions using publicly available datasets. It emphasizes reproducible data processing, exploratory data analysis, statistical inference, model assessment, and interpretation of uncertainty.</p>
+<p>The project consists of two reproducible Quarto vignettes within an R package. The first examines the association between body mass index (BMI) and systolic blood pressure among adults, while the second investigates seasonal patterns in reported waterborne disease outbreaks in the United States.</p>
 </div>
 <div class="section level2">
 <h2 id="vignette-1-association-between-bmi-and-systolic-blood-pressure">Vignette 1: Association Between BMI and Systolic Blood Pressure<a class="anchor" aria-label="anchor" href="#vignette-1-association-between-bmi-and-systolic-blood-pressure"></a>
 </h2>
-<p><strong>Research Question:</strong> How is BMI associated with systolic blood pressure among U.S. adults after adjusting for age and sex?</p>
+<p><strong>Research Question:</strong> How is BMI associated with systolic blood pressure among adults after adjusting for age and sex?</p>
 <ul>
 <li>
-<strong>Data:</strong> National Health and Nutrition Examination Survey (NHANES).</li>
+<strong>Data:</strong> National Health and Nutrition Examination Survey (NHANESraw), 2009–2012.</li>
 <li>
 <strong>Study Population:</strong> Adults aged 20 years or older.</li>
 <li>
-<strong>Methods:</strong> Exploratory data analysis, simple and multivariable linear regression, confidence interval estimation, and model diagnostics.</li>
+<strong>Methods:</strong> Exploratory data analysis, simple and multivariable linear regression, confidence interval estimation, model diagnostics, heteroscedasticity-robust standard errors, and quadratic regression.</li>
 <li>
-<strong>Objective:</strong> Examine the association between BMI and systolic blood pressure while accounting for potential confounding factors.</li>
+<strong>Objective:</strong> Examine the association between BMI and systolic blood pressure while accounting for age and sex.</li>
 </ul>
+<div class="section level3">
+<h3 id="key-findings">Key Findings<a class="anchor" aria-label="anchor" href="#key-findings"></a>
+</h3>
+<ul>
+<li>The final analytical sample consisted of 10,736 adults after excluding 8.85% of eligible participants with missing information.</li>
+<li>In the unadjusted model, a one-unit increase in BMI was associated with a 0.287 mmHg higher systolic blood pressure.</li>
+<li>After adjusting for age and sex, the estimated association remained statistically significant (coefficient = 0.249 mmHg, robust 95% CI: 0.202–0.297, p &lt; 0.001).</li>
+<li>The R-squared increased from 0.0114 in the unadjusted model to 0.2079 in the adjusted model.</li>
+<li>The positive association remained statistically significant after applying HC3 robust standard errors.</li>
+<li>Adding a quadratic BMI term provided little improvement in model fit.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="interpretation-and-limitations">Interpretation and Limitations<a class="anchor" aria-label="anchor" href="#interpretation-and-limitations"></a>
+</h3>
+<p>BMI was positively associated with systolic blood pressure after adjustment for age and sex. However, BMI alone explained only a small proportion of blood pressure variability.</p>
+<p>The findings represent observational associations rather than causal effects. Potential residual confounding, missing data, and the absence of complex survey-design adjustments should be considered when interpreting the results.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="vignette-2-seasonal-patterns-of-waterborne-disease-outbreaks">Vignette 2: Seasonal Patterns of Waterborne Disease Outbreaks<a class="anchor" aria-label="anchor" href="#vignette-2-seasonal-patterns-of-waterborne-disease-outbreaks"></a>
 </h2>
-<p><strong>Research Question:</strong> Do reported waterborne disease outbreaks in the United States exhibit seasonal patterns, and are these patterns consistent across historical periods?</p>
+<p><strong>Research Question:</strong> Do reported waterborne disease outbreaks in the United States exhibit seasonal patterns, and are these patterns consistent across water exposure types and historical periods?</p>
 <ul>
 <li>
-<strong>Data:</strong> CDC outbreak surveillance data, 1971–2023.</li>
+<strong>Data:</strong> CDC National Outbreak Reporting System (NORS), 1971–2023.</li>
 <li>
-<strong>Methods:</strong> Exploratory data analysis, Poisson distribution assessment, chi-square goodness-of-fit tests adjusted for month length, outbreak frequency ratio estimation, and year-level bootstrap resampling.</li>
+<strong>Methods:</strong> Exploratory data analysis, Poisson distribution assessment, chi-square goodness-of-fit testing adjusted for month length, rate ratio estimation, stratified analysis, and year-level bootstrap resampling.</li>
 <li>
-<strong>Objective:</strong> Investigate seasonal variation in reported outbreak frequency and assess its consistency over time.</li>
+<strong>Objective:</strong> Investigate seasonal variation in reported outbreak frequency and assess its consistency across water exposure types and historical periods.</li>
 </ul>
 <div class="section level3">
-<h3 id="preliminary-findings">Preliminary Findings<a class="anchor" aria-label="anchor" href="#preliminary-findings"></a>
+<h3 id="key-findings-1">Key Findings<a class="anchor" aria-label="anchor" href="#key-findings-1"></a>
 </h3>
 <ul>
-<li>3,106 reported waterborne disease outbreaks were identified between 1971 and 2023.</li>
-<li>1,487 outbreaks (47.9%) occurred during June, July, and August.</li>
+<li>A total of 3,106 reported waterborne disease outbreaks were identified between 1971 and 2023.</li>
+<li>Summer accounted for 1,487 outbreaks (47.88%), despite representing approximately one-quarter of the calendar year.</li>
 <li>July had the highest number of reported outbreaks, with 624 records.</li>
+<li>Monthly outbreak counts exhibited substantial overdispersion relative to a homogeneous Poisson distribution, with a variance-to-mean ratio of 4.66.</li>
+<li>The chi-square goodness-of-fit test identified significant seasonal variation (chi-square = 989.65, df = 11, p &lt; 0.001).</li>
+<li>The daily outbreak reporting frequency during summer was approximately 2.73 times that during non-summer months (95% bootstrap CI: 2.46–3.03).</li>
+<li>Untreated recreational water exhibited the strongest summer concentration, with 84.76% of its reported outbreaks occurring during summer.</li>
+<li>The summer-to-non-summer rate ratios were 2.33, 3.31, and 2.68 across the three historical periods, respectively. All corresponding 95% bootstrap confidence intervals excluded one.</li>
 </ul>
-<p>These preliminary findings are descriptive and do not establish statistical significance or differences in individual infection risk.</p>
+</div>
+<div class="section level3">
+<h3 id="interpretation-and-limitations-1">Interpretation and Limitations<a class="anchor" aria-label="anchor" href="#interpretation-and-limitations-1"></a>
+</h3>
+<p>The findings indicate a persistent summer concentration of reported waterborne disease outbreaks, particularly those associated with untreated recreational water.</p>
+<p>However, the results represent reported outbreak frequencies rather than population-based infection risk. Potential underreporting, changes in surveillance practices, environmental variation, and dependence among outbreak reports should be considered when interpreting the findings.</p>
 </div>
 </div>
 <div class="section level2">
@@ -116,7 +148,9 @@
 <h2 id="reproducibility">Reproducibility<a class="anchor" aria-label="anchor" href="#reproducibility"></a>
 </h2>
 <p>This project is developed as an R package using R, Quarto, and pkgdown to support reproducible statistical analysis and transparent research communication.</p>
+<p>The complete analytical workflows, statistical results, visualizations, and discussions are available in the two project vignettes.</p>
 <p><a href="https://github.com/ziyiwang0113/finalproject" class="external-link">GitHub Repository</a></p>
+<p><a href="https://ziyiwang0113.github.io/finalproject/">Project Website</a></p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
